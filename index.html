@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>María Lourdes Ortega | CV y proyectos</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f5f7fb;--ink:#14213d;--soft:#4c5874;--blue:#2455c3;--on:#fff;--line:#cbd3e4}
+@media(prefers-color-scheme:dark){:root{--bg:#101a30;--ink:#eef1f8;--soft:#aab5cf;--blue:#8fb0ff;--on:#101a30;--line:#2d3b5c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Source Sans 3",sans-serif}
+main{max-width:760px;margin:auto;padding:24px 20px 64px}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(2.6rem,10vw,4.5rem);font-weight:800;margin-top:48px}
+h2{font-size:1.7rem;margin:64px 0 8px}
+p{margin:8px 0;color:var(--soft)}
+a{color:var(--blue)}
+.lang{display:flex;justify-content:flex-end;gap:4px}
+button,.btn{font:600 1rem "Source Sans 3",sans-serif;border:2px solid var(--blue);border-radius:6px;padding:8px 16px;cursor:pointer;background:transparent;color:var(--blue);text-decoration:none}
+button[aria-pressed=true],.btn.main{background:var(--blue);color:var(--on)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+article{border-top:1px solid var(--line);padding:20px 0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <nav class="lang" aria-label="Idioma / Language">
+    <button data-lang="es">Español</button>
+    <button data-lang="en">English</button>
+  </nav>
+
+  <h1>Lic. María Lourdes Ortega</h1>
+  <p id="role"></p>
+  <p id="about"></p>
+  <div class="actions">
+    <a class="btn main" id="download" download></a>
+    <a class="btn" id="view" target="_blank"></a>
+  </div>
+
+  <h2 id="ptitle"></h2>
+  <div id="projects"></div>
+
+  <h2 id="ctitle"></h2>
+  <p><a href="mailto:marialourdesortegag@gmail.com">Contact me by email</a></p>
+  <p><a href="https://github.com/TU-USUARIO">GitHub</a></p>
+  <p><a href="https://www.linkedin.com/in/marialourdesortegagutierrez/">LinkedIn</a></p>
+</main>
+
+<script>
+// ===== EDITÁ ACÁ =====
+const text = {
+  es: { role: "Licenciada en Economía - Analista de datos", about: "Contá en dos o tres líneas qué hacés y qué trabajo buscás.",
+        download: "Descargar CV (PDF)", view: "Ver CV", ptitle: "Proyectos en Python", ctitle: "Contacto",
+        code: "Ver código", cv: "cv/CV-es.pdf" },
+  en: { role: "Python developer", about: "In two or three lines, say what you do and what job you want.",
+        download: "Download résumé (PDF)", view: "View résumé", ptitle: "Python projects", ctitle: "Contact",
+        code: "View code", cv: "cv/CV-en.pdf" }
+};
+const projects = [
+  { name: "Proyecto 1", url: "https://github.com/TU-USUARIO/proyecto-1",
+    es: "Qué problema resuelve y qué librerías usaste.", en: "What problem it solves and which libraries you used." },
+  { name: "Proyecto 2", url: "https://github.com/TU-USUARIO/proyecto-2",
+    es: "Descripción corta.", en: "Short description." }
+];
+// =====================
+
+function setLang(lang) {
+  const t = text[lang];
+  document.documentElement.lang = lang;
+  for (const id of ["role", "about", "download", "view", "ptitle", "ctitle"])
+    document.getElementById(id).textContent = t[id];
+  document.getElementById("download").href = t.cv;
+  document.getElementById("view").href = t.cv;
+  document.getElementById("projects").innerHTML = projects.map(p =>
+    `<article><h3>${p.name}</h3><p>${p[lang]}</p><a href="${p.url}">${t.code}</a></article>`).join("");
+  document.querySelectorAll("[data-lang]").forEach(b =>
+    b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  try { localStorage.setItem("lang", lang); } catch (e) {}
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+
+let saved;
+try { saved = localStorage.getItem("lang"); } catch (e) {}
+const fromUrl = new URLSearchParams(location.search).get("lang");
+const auto = navigator.language.startsWith("es") ? "es" : "en";
+setLang([fromUrl, saved, auto].find(l => l === "es" || l === "en"));
+</script>
+</body>
+</html>
